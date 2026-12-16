@@ -11,7 +11,9 @@ def get_db_connection():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
-        port=3306
+        port=int(os.getenv("DB_PORT", 17931)),
+        ssl_disabled=False,
+        connection_timeout=20
     )
 
     return connection
