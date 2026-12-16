@@ -5,9 +5,9 @@
 
 const API_URL = "https://shop-easybackend.onrender.com/api/products";
 const ORDER_API_URL = "http://127.0.0.1:5000/api/orders";
-const REGISTER_API_URL = "http://127.0.0.1:5000/api/register";
-const LOGIN_API_URL = "http://127.0.0.1:5000/api/login";
-const MY_ORDERS_API_URL = "http://127.0.0.1:5000/api/my-orders";
+const ORDER_API_URL = "https://shop-easybackend.onrender.com/api/orders";
+const REGISTER_API_URL = "https://shop-easybackend.onrender.com/api/register";
+const LOGIN_API_URL = "https://shop-easybackend.onrender.com/api/login";
 const REVIEWS_API_URL = "http://127.0.0.1:5000/api/products";
 const CUSTOMER_API_URL = "http://127.0.0.1:5000/api/customer";
 
