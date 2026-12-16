@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header>
+    <h1>ShopEasy Admin</h1>
+    <a href="index.html">Visit Store</a>
+</header>
+
+<main>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <h2>Dashboard Overview</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <p id="total-products">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <p id="total-customers">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <p id="total-orders">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p id="total-sales">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Low Stock Products</h3>
+            <p id="low-stock-count">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Out of Stock Products</h3>
+            <p id="out-of-stock-count">0</p>
+        </div>
+
+    </section>
+
+
+    <!-- SALES ANALYTICS -->
+    <section class="sales-analytics">
+
+        <h2>Sales Analytics</h2>
+
+        <div class="analytics-summary">
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p id="analytics-revenue">₹0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed Orders</h3>
+                <p id="analytics-completed-orders">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Valid Orders</h3>
+                <p id="analytics-valid-orders">0</p>
+            </div>
+
+        </div>
+
+        <div class="analytics-card">
+            <h3>Monthly Sales (Last 6 Months)</h3>
+            <canvas id="monthlySalesChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Top 5 Best-Selling Products</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity Sold</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+
+                <tbody id="best-selling-table">
+                    <tr>
+                        <td colspan="3">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER ANALYTICS -->
+    <section class="customer-analytics">
+
+        <h2>Customer Analytics</h2>
+
+        <div class="analytics-summary">
+
+            <div class="analytics-card">
+                <h3>Total Registered Customers</h3>
+                <p id="customer-analytics-total">0</p>
+            </div>
+
+        </div>
+
+        <div class="analytics-card">
+            <h3>New Customer Registrations (Last 6 Months)</h3>
+            <canvas id="monthlyCustomersChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Top 5 Customers by Spending</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Orders</th>
+                        <th>Total Spending</th>
+                    </tr>
+                </thead>
+
+                <tbody id="top-customers-table"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- BULK ADD PRODUCTS -->
+    <!-- ====================================== -->
+
+    <section class="bulk-products">
+
+        <h2>Bulk Add Products</h2>
+
+        <p>Add multiple products under the same category at once.</p>
+
+        <div class="table-container">
+
+            <p>Select Category</p>
+
+            <select id="bulk-category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Kids">Kids</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Home">Home</option>
+            </select>
+
+            <div id="bulk-product-list">
+
+                <div class="bulk-product-row">
+
+                    <h3>Product 1</h3>
+
+                    <p>Product Name</p>
+                    <input type="text"
+                           class="bulk-name"
+                           placeholder="Enter product name"
+                           required>
+
+                    <p>Price (₹)</p>
+                    <input type="number"
+                           class="bulk-price"
+                           placeholder="Enter price"
+                           min="0.01"
+                           step="0.01"
+                           required>
+
+                    <p>Stock Quantity</p>
+                    <input type="number"
+                           class="bulk-stock"
+                           placeholder="Enter stock"
+                           min="0"
+                           value="0"
+                           required>
+
+                    <p>Product Image URL</p>
+                    <input type="url"
+                           class="bulk-image"
+                           placeholder="Paste image URL"
+                           required>
+
+                    <p>Description</p>
+                    <textarea class="bulk-description"
+                              placeholder="Enter product description"></textarea>
+
+                </div>
+
+            </div>
+
+            <button type="button" id="add-bulk-row">
+                + Add Another Product
+            </button>
+
+            <button type="button" id="save-bulk-products">
+                Save All Products
+            </button>
+
+            <p id="bulk-message"></p>
+
+        </div>
+
+    </section>
+
+
+    
+    <!-- ====================================== -->
+    <!-- SINGLE ADD PRODUCT -->
+    <!-- ====================================== -->
+
+    <h2>Add New Product</h2>
+
+    <div class="table-container">
+
+        <form id="add-product-form">
+
+            <p>Product Name</p>
+            <input type="text" id="product-name"
+                placeholder="Enter product name" required>
+
+            <p>Category</p>
+            <select id="product-category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Kids">Kids</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Home">Home</option>
+            </select>
+
+            <p>Price (₹)</p>
+            <input type="number" id="product-price"
+                placeholder="Enter price"
+                min="0.01" step="0.01" required>
+
+            <!-- NORMAL STOCK -->
+            <div id="normal-stock-section">
+                <p>Stock Quantity</p>
+                <input type="number" id="product-stock"
+                    placeholder="Enter stock"
+                    min="0" value="0" required>
+            </div>
+
+            <!-- SIZE OPTION -->
+            <p>
+                <label>
+                    <input type="checkbox" id="has-sizes">
+                    This product has clothing sizes
+                </label>
+            </p>
+
+            <!-- SIZE STOCK INPUTS -->
+            <div id="size-stock-section" style="display: none;">
+
+                <h3>Enter Stock for Each Size</h3>
+
+                <p>Size S</p>
+                <input type="number" id="stock-S"
+                    min="0" value="0">
+
+                <p>Size M</p>
+                <input type="number" id="stock-M"
+                    min="0" value="0">
+
+                <p>Size L</p>
+                <input type="number" id="stock-L"
+                    min="0" value="0">
+
+                <p>Size XL</p>
+                <input type="number" id="stock-XL"
+                    min="0" value="0">
+
+                <p>Size XXL</p>
+                <input type="number" id="stock-XXL"
+                    min="0" value="0">
+
+            </div>
+
+            <p>Product Image URL</p>
+            <input type="url" id="product-image"
+                placeholder="Paste image URL">
+
+            <p>Description</p>
+            <textarea id="product-description"
+                    placeholder="Enter product description"></textarea>
+
+            <button type="submit">Add Product</button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MANAGE PRODUCTS -->
+    <h2>Manage Products</h2>
+
+    <div class="product-filters">
+
+        <input type="text"
+               id="search-product"
+               placeholder="Search products...">
+
+        <select id="filter-category">
+            <option value="All">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Kids">Kids</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Grocery">Grocery</option>
+            <option value="Home">Home</option>
+        </select>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="products-table"></tbody>
+        </table>
+
+    </div>
+
+
+    <!-- EDIT PRODUCT SECTION -->
+    <div id="edit-product-section"
+         style="display:none; margin-top:20px;">
+
+        <h2>Edit Product</h2>
+
+        <div class="table-container">
+
+            
+            <form id="edit-product-form">
+
+                <input type="hidden" id="edit-product-id">
+
+                <p>Product Name</p>
+                <input type="text" id="edit-product-name" required>
+
+                <p>Category</p>
+                <input type="text" id="edit-product-category" required>
+
+                <p>Price (₹)</p>
+                <input type="number" id="edit-product-price"
+                    min="0.01" step="0.01" required>
+
+                <!-- NORMAL STOCK -->
+                <div id="edit-normal-stock-section">
+                    <p>Stock</p>
+                    <input type="number" id="edit-product-stock"
+                        min="0" value="0">
+                </div>
+
+                <!-- CLOTHING SIZE OPTION -->
+                <p>
+                    <label>
+                        <input type="checkbox" id="edit-has-sizes">
+                        This product has clothing sizes
+                    </label>
+                </p>
+
+                <!-- SIZE STOCK -->
+                <div id="edit-size-stock-section" style="display:none;">
+
+                    <h3>Update Size Stock</h3>
+
+                    <p>Size S</p>
+                    <input type="number" id="edit-stock-S" min="0" value="0">
+
+                    <p>Size M</p>
+                    <input type="number" id="edit-stock-M" min="0" value="0">
+
+                    <p>Size L</p>
+                    <input type="number" id="edit-stock-L" min="0" value="0">
+
+                    <p>Size XL</p>
+                    <input type="number" id="edit-stock-XL" min="0" value="0">
+
+                    <p>Size XXL</p>
+                    <input type="number" id="edit-stock-XXL" min="0" value="0">
+
+                </div>
+
+                <p>Image URL</p>
+                <input type="url" id="edit-product-image">
+
+                <p>Description</p>
+                <textarea id="edit-product-description"></textarea>
+
+                <button type="submit">Update Product</button>
+
+                <button type="button" onclick="cancelEdit()">Cancel</button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- CUSTOMER DETAILS -->
+    <h2>Customer Details</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody id="customers-table"></tbody>
+        </table>
+
+    </div>
+
+
+    <!-- ORDER DETAILS -->
+    <h2>Order Details</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="orders-table"></tbody>
+        </table>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

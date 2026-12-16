@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <img src="./shopeasy-logo.png" alt="ShopEasy Logo">
+        </div>
+
+        <input type="text" id="search" placeholder="Search products...">
+
+        <div class="user-actions">
+
+            <button type="button" id="login-btn" onclick="openAuth('login')">
+                Login / Register
+            </button>
+
+            <span id="user-name"></span>
+
+            <button type="button" id="logout-btn"
+                onclick="logout()" style="display:none;">
+                Logout
+            </button>
+
+            <button type="button" class="cart-btn" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+
+            <button type="button" onclick="showMyOrders()">My Orders</button>
+
+            <button type="button" onclick="showMyProfile()">My Profile</button>
+
+            <button type="button" onclick="showWishlist()">❤️ My Wishlist</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <button type="button" onclick="filterProducts('All')">All</button>
+
+        <button type="button" onclick="filterProducts('Electronics')">
+            Electronics
+        </button>
+
+        <div class="fashion-menu">
+
+            <button type="button">Fashion ▾</button>
+
+            <div class="fashion-dropdown">
+                <button type="button" onclick="filterProducts('Men')">Men</button>
+                <button type="button" onclick="filterProducts('Women')">Women</button>
+                <button type="button" onclick="filterProducts('Kids')">Kids</button>
+            </div>
+
+        </div>
+
+        <div class="fashion-menu">
+
+            <button type="button">Footwear ▾</button>
+
+            <div class="fashion-dropdown">
+                <button type="button" onclick="filterProducts('Footwear-Men')">Men</button>
+                <button type="button" onclick="filterProducts('Footwear-Women')">Women</button>
+                <button type="button" onclick="filterProducts('Footwear-Kids')">Kids</button>
+            </div>
+
+        </div>
+
+        <button type="button" onclick="filterProducts('Beauty')">Beauty</button>
+        <button type="button" onclick="filterProducts('Grocery')">Grocery</button>
+
+        <!-- HOME OPENS SAVED ADDRESSES -->
+        <button type="button" onclick="openAddresses()">Home</button>
+
+    </nav>
+
+
+    <!-- LOGIN AND REGISTRATION -->
+    <section id="auth-section" style="display:none;">
+
+        <div id="login-form">
+
+            <h2>Customer Login</h2>
+
+            <input type="email" id="login-email"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="login-password"
+                placeholder="Enter Password" required>
+
+            <button type="button" onclick="loginCustomer()">Login</button>
+
+            <p>
+                New customer?
+                <a href="#" onclick="openAuth('register'); return false;">
+                    Register here
+                </a>
+            </p>
+
+        </div>
+
+        <div id="register-form" style="display:none;">
+
+            <h2>Create Account</h2>
+
+            <input type="text" id="register-name"
+                placeholder="Enter Name" required>
+
+            <input type="email" id="register-email"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="register-password"
+                placeholder="Create Password (8 characters minimum)"
+                minlength="8" required>
+
+            <button type="button" onclick="registerCustomer()">Register</button>
+
+            <p>
+                Already registered?
+                <a href="#" onclick="openAuth('login'); return false;">
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div>
+            <h1>Big Deals. Better Shopping.</h1>
+            <p>Everything you need, all in one place.</p>
+
+            <button type="button"
+                onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                Shop Now
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <main>
+
+        <h2>Explore Products</h2>
+        <div id="products" class="product-grid"></div>
+
+    </main>
+
+
+    <!-- PRODUCT REVIEWS -->
+    <section id="product-reviews-section" style="display:none;">
+
+        <div class="reviews-container">
+
+            <button type="button" onclick="closeProductReviews()">
+                ← Back to Shopping
+            </button>
+
+            <h2 id="review-product-name">Product Reviews</h2>
+
+            <div class="rating-summary">
+                <h2 id="average-rating">0.0 ★</h2>
+                <p id="review-count">0 Reviews</p>
+            </div>
+
+            <div class="add-review">
+
+                <h3>Write a Review</h3>
+
+                <label for="review-rating">Your Rating</label>
+
+                <select id="review-rating">
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Average</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+
+                <textarea id="review-text"
+                    placeholder="Share your experience with this product..."
+                    maxlength="2000"></textarea>
+
+                <button type="button" onclick="submitProductReview()">
+                    Submit Review
+                </button>
+
+                <p id="review-message"></p>
+
+            </div>
+
+            <div class="customer-reviews">
+                <h3>Customer Reviews</h3>
+                <div id="reviews-list">
+                    <p>Loading reviews...</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING CART -->
+    <aside id="cart-panel" class="cart-panel" style="display:none;">
+
+        <div class="cart-heading">
+            <h2>Your Cart</h2>
+            <button type="button" onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3 id="total">Total: ₹0</h3>
+
+        <button type="button" class="checkout" onclick="openCheckout()">
+            Proceed to Checkout
+        </button>
+
+    </aside>
+
+
+    <!-- CHECKOUT -->
+    <section id="checkout-page" class="checkout-page" style="display:none;">
+
+        <div class="checkout-box">
+
+            <button type="button" onclick="closeCheckout()" class="close-btn">
+                ✕
+            </button>
+
+            <h2>Checkout</h2>
+            <h3>Delivery Details</h3>
+
+            <form id="checkout-form">
+
+                <input type="text" id="customer-name"
+                    placeholder="Full Name" required>
+
+                <input type="tel" id="customer-phone"
+                    placeholder="Mobile Number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <textarea id="customer-address"
+                    placeholder="Full Delivery Address" required></textarea>
+
+                <h3>Order Summary</h3>
+                <div id="checkout-summary"></div>
+
+                <h2 id="checkout-total">Total Amount: ₹0</h2>
+
+                <h3>Select Payment Method</h3>
+
+                <div class="payment-options">
+
+                    <label>
+                        <input type="radio" name="payment-method"
+                            value="UPI" required>
+                        UPI (Google Pay / PhonePe / Paytm)
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment-method"
+                            value="Card">
+                        Credit / Debit Card
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment-method"
+                            value="Net Banking">
+                        Net Banking
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment-method"
+                            value="Cash on Delivery">
+                        Cash on Delivery
+                    </label>
+
+                </div>
+
+                <button type="submit" class="place-order">
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY ORDERS -->
+    <section id="my-orders-section" style="display:none;">
+
+        <div class="account-container">
+
+            <aside class="account-sidebar">
+
+                <h3>My Account</h3>
+
+                <ul>
+                    <li class="active" onclick="showMyOrders()">My Orders</li>
+                    <li onclick="showMyProfile()">My Profile</li>
+                    <li onclick="openAddresses()">My Addresses</li>
+                    <li onclick="logout()">Logout</li>
+                </ul>
+
+            </aside>
+
+            <div class="orders-content">
+
+                <h2>Order History</h2>
+
+                <div id="my-orders">
+                    <p>Loading your orders...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY PROFILE -->
+    <section id="my-profile-section" style="display:none;">
+
+        <div class="account-container">
+
+            <aside class="account-sidebar">
+
+                <h3>My Account</h3>
+
+                <ul>
+                    <li onclick="showMyOrders()">My Orders</li>
+                    <li class="active" onclick="showMyProfile()">My Profile</li>
+                    <li onclick="openAddresses()">My Addresses</li>
+                    <li onclick="logout()">Logout</li>
+                </ul>
+
+            </aside>
+
+            <div class="orders-content">
+
+                <h2>My Profile</h2>
+
+                <div id="profile-details">
+                    <p>Loading profile...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY ADDRESSES -->
+    <section id="my-addresses-section" style="display:none;">
+
+        <div class="account-container">
+
+            <aside class="account-sidebar">
+
+                <h3>My Account</h3>
+
+                <ul>
+                    <li onclick="showMyOrders()">My Orders</li>
+                    <li onclick="showMyProfile()">My Profile</li>
+                    <li class="active" onclick="openAddresses()">My Addresses</li>
+                    <li onclick="logout()">Logout</li>
+                </ul>
+
+            </aside>
+
+
+            <div class="orders-content">
+
+                <h2>My Addresses</h2>
+
+                <p>Manage your delivery addresses.</p>
+
+                <div id="address-customer-details">
+                    <p>Loading customer details...</p>
+                </div>
+
+                <button type="button" onclick="showAddressForm()">
+                    + Add New Address
+                </button>
+
+
+                <!-- ADDRESS FORM -->
+                <div id="address-form-container"
+                    style="display:none; margin-top:20px;">
+
+                    <h3 id="address-form-title">Add New Address</h3>
+
+                    <form id="address-form">
+
+                        <input type="hidden" id="address-id">
+
+                        <input type="text"
+                            id="address-name"
+                            placeholder="Customer Name"
+                            required>
+
+                        <input type="tel"
+                            id="address-phone"
+                            placeholder="Mobile Number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+
+                        <label for="address-label">Address Type</label>
+
+                        <select id="address-label" required>
+                            <option value="Home">Home</option>
+                            <option value="Work">Work</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <textarea
+                            id="address-full"
+                            placeholder="House No, Street, Area, Landmark"
+                            required></textarea>
+
+                        <input type="text"
+                            id="address-city"
+                            placeholder="City"
+                            required>
+
+                        <input type="text"
+                            id="address-state"
+                            placeholder="State"
+                            required>
+
+                        <input type="text"
+                            id="address-pincode"
+                            placeholder="PIN Code"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            required>
+
+                        <label>
+                            <input type="checkbox" id="address-default">
+                            Set as default address
+                        </label>
+
+                        <br><br>
+
+                        <button type="submit">
+                            Save Address
+                        </button>
+
+                        <button type="button" onclick="closeAddressForm()">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- SAVED ADDRESSES -->
+                <div id="saved-addresses" style="margin-top:25px;">
+
+                    <p>Your saved addresses will appear here.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY WISHLIST -->
+    <section id="my-wishlist-section"
+        style="display:none; padding:35px 5%;">
+
+        <h2>My Wishlist ❤️</h2>
+
+        <p>Products you have saved for later.</p>
+
+        <div id="wishlist-products" class="product-grid">
+            <p>Your wishlist is empty.</p>
+        </div>
+
+        <button type="button" onclick="hideWishlist()">
+            Back to Shopping
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 ShopEasy. All rights reserved.</p>
+        <p>Your one-stop shopping destination.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
