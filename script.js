@@ -4,7 +4,6 @@
 // ======================================
 
 const API_URL = "https://shop-easybackend.onrender.com/api/products";
-const ORDER_API_URL = "http://127.0.0.1:5000/api/orders";
 const ORDER_API_URL = "https://shop-easybackend.onrender.com/api/orders";
 const REGISTER_API_URL = "https://shop-easybackend.onrender.com/api/register";
 const LOGIN_API_URL = "https://shop-easybackend.onrender.com/api/login";
