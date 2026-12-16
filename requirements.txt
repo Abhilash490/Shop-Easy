@@ -1,1 +1,7 @@
 
+Flask
+Flask-CORS
+mysql-connector-python
+gunicorn
+Werkzeug
+
