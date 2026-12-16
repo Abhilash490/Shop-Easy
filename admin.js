@@ -1,6 +1,6 @@
 
-const API = "http://127.0.0.1:5000/api/admin";
-const PRODUCT_API = "http://127.0.0.1:5000/api/products";
+const API = "https://shop-easybackend.onrender.com/api/admin";
+const PRODUCT_API = "https://shop-easybackend.onrender.com/api/products";
 
 let allProducts = [];
 
