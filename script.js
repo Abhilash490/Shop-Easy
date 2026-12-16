@@ -3,7 +3,7 @@
 // 1. API URLS AND GLOBAL VARIABLES
 // ======================================
 
-const API_URL = "http://127.0.0.1:5000/api/products";
+const API_URL = "https://shop-easybackend.onrender.com/api/products";
 const ORDER_API_URL = "http://127.0.0.1:5000/api/orders";
 const REGISTER_API_URL = "http://127.0.0.1:5000/api/register";
 const LOGIN_API_URL = "http://127.0.0.1:5000/api/login";
