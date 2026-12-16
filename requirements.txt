@@ -4,4 +4,4 @@ Flask-CORS
 mysql-connector-python
 gunicorn
 Werkzeug
-
+python-dotenv
